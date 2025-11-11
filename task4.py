@@ -2,9 +2,9 @@ def main():
     print("\n=== Задача 4. Вклады ===")
 
     try:
-        X = float(input("Вклад в банке: "))
-        P = float(input("Проценты: "))
-        Y = float(input("Порог вклада: "))
+        X = int(input("Вклад в банке: "))
+        P = int(input("Проценты: "))
+        Y = int(input("Порог вклада: "))
 
         if X <= 0 or P <= 0 or Y <= 0:
             print("Все значения должны быть положительными.")
@@ -20,13 +20,12 @@ def main():
         print("\nРасчет роста вклада:")
         while current_amount < Y:
             years += 1
-            interest = current_amount * P / 100
+            interest = current_amount * P // 100
             current_amount += interest
-            current_amount = int(current_amount * 100) / 100  # Отбрасываем дробную часть копеек
 
-            print(f"{years} год. {current_amount - interest:.0f} + {P}% = {current_amount:.0f}")
+            print(f"{years} год. {current_amount - interest} + {P}% = {current_amount}")
 
         print(f"\nКол-во лет для достижения порога: {years}")
 
     except ValueError:
-        print("Ошибка: введите числовые значения.")
+        print("Ошибка: введите целые числа.")
